@@ -1,0 +1,16 @@
+name: TODO Scan
+
+on:
+  workflow_dispatch:
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Scan TODOs
+        run: |
+          echo "===== TODO_SCAN_BEGIN ====="
+          grep -rn --include='*.py' 'TODO' . | sort
+          echo "===== TODO_SCAN_END ====="
